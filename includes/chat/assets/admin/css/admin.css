@@ -1,0 +1,93 @@
+/**
+ * 20 Chat — wp-admin Chat screen component styles.
+ *
+ * The chat itself is styled by assets/css/wp2b-chat.css and custom.css. This
+ * sheet only removes the wp-admin layout box so the chat fills the screen and
+ * keeps the fixed composer clear of the admin menu.
+ *
+ * Loaded only on the top-level Chat screen, after the front-end stylesheets.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Admin layout variables
+ * 2. WordPress admin chrome reset
+ * 3. Chat viewport and composer spacing
+ * 4. Responsive adjustments
+ */
+
+body.wp2b-chat-admin {
+	/* WordPress admin bar height. The mobile query below raises it. */
+	--wp2bchat-admin-bar: 32px;
+	/* Admin menu column widths. */
+	--wp2bchat-admin-menu-width: 160px;
+	--wp2bchat-admin-menu-width-folded: 36px;
+}
+
+/* Strip the wp-admin page chrome around the chat. Keep the #wpcontent left
+   margin (or #wpcontent's own offset) so the chat starts after the menu. */
+body.wp2b-chat-admin #wpcontent {
+	padding-left: 0;
+}
+
+body.wp2b-chat-admin #wpbody,
+body.wp2b-chat-admin #wpbody-content {
+	margin: 0;
+	padding: 0;
+}
+
+body.wp2b-chat-admin #wpbody-content {
+	padding-bottom: 0;
+}
+
+body.wp2b-chat-admin .wrap {
+	margin: 0;
+}
+
+body.wp2b-chat-admin #wpfooter,
+body.wp2b-chat-admin #screen-meta-links,
+body.wp2b-chat-admin .update-nag {
+	display: none;
+}
+
+/* Fill the viewport below the admin bar, like the front-end page. */
+body.wp2b-chat-admin .wp2bchat-admin-page,
+body.wp2b-chat-admin .wp2bchat-wrap {
+	min-height: calc(100dvh - var(--wp2bchat-admin-bar, 32px));
+}
+
+/*
+ * The composer is fixed to the viewport. In wp-admin the left edge must start
+ * after the menu column, otherwise it covers the admin navigation.
+ */
+body.wp2b-chat-admin .wp2bchat-footer {
+	left: var(--wp2bchat-admin-menu-width, 160px);
+}
+
+/* Manually folded admin menu. */
+body.wp2b-chat-admin.folded .wp2bchat-footer {
+	left: var(--wp2bchat-admin-menu-width-folded, 36px);
+}
+
+/* Automatically folded menu at tablet widths. */
+/* Mobile: the admin menu is off-canvas, so the composer spans the screen. */
+
+/* Media queries */
+
+@media (max-width: 960px) {
+	body.wp2b-chat-admin.auto-fold .wp2bchat-footer {
+		left: var(--wp2bchat-admin-menu-width-folded, 36px);
+	}
+}
+
+@media (max-width: 782px) {
+	body.wp2b-chat-admin {
+		--wp2bchat-admin-bar: 46px;
+	}
+
+	body.wp2b-chat-admin .wp2bchat-footer,
+	body.wp2b-chat-admin.folded .wp2bchat-footer,
+	body.wp2b-chat-admin.auto-fold .wp2bchat-footer {
+		left: 0;
+	}
+}

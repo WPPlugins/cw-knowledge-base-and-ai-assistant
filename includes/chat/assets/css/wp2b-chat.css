@@ -1,0 +1,1269 @@
+/**
+ * 20 Chat — component styles.
+ *
+ * Shipped chat layout, colours and Aa-panel variables. Site tweaks belong
+ * in custom.css, which loads after this file.
+ *
+ * Sections: tokens, Astra reset, header, messages, Markdown, spinner,
+ * composer, appearance panel, animations, responsive.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Appearance tokens
+ * 2. Astra layout reset
+ * 3. Header and source controls
+ * 4. Messages and Markdown
+ * 5. Spinner and waiting states
+ * 6. Composer and actions
+ * 7. Appearance panel
+ * 8. Animations
+ * 9. Responsive and print
+ */
+
+/*
+ * Chat appearance tokens.
+ *
+ * The round Aa button writes these custom properties inline on the body, so
+ * the whole chat page and the settings panel update together. Defaults keep
+ * the existing chat look and are light; dark mode is opt-in (System follows
+ * prefers-color-scheme via wp2b-chat-ui.js).
+ */
+body.wp2b-chat-page {
+	background: var(--wp2bchat-paper);
+	--wp2bchat-paper: #d7c479;
+	--wp2bchat-assistant: #f5f2ea;
+	--wp2bchat-ink: #1f1e1d;
+	--wp2bchat-muted: #55524c;
+	--wp2bchat-border: #e2ddd2;
+	--wp2bchat-accent: #d97757;
+	--wp2bchat-accent-ink: #ffffff;
+	--wp2bchat-panel-bg: #fbfaf7;
+	--wp2bchat-panel-soft: #ece7dc;
+	--wp2bchat-panel-input: #fffdfa;
+	--wp2bchat-text-size: 18px;
+	--wp2bchat-ui-size: 18px;
+	--wp2bchat-line-height: 1.55;
+	--wp2bchat-max-width: 900px;
+	--wp2bchat-bubble-width: 80%;
+	--wp2bchat-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-theme="dark"] body.wp2b-chat-page {
+	--wp2bchat-paper: #14171b;
+	--wp2bchat-assistant: #232830;
+	--wp2bchat-ink: #eef2f6;
+	--wp2bchat-muted: #9aa7b4;
+	--wp2bchat-border: #303944;
+	--wp2bchat-accent: #c9633f;
+	--wp2bchat-accent-ink: #ffffff;
+	--wp2bchat-panel-bg: #1b1f24;
+	--wp2bchat-panel-soft: #252f3b;
+	--wp2bchat-panel-input: #232830;
+	color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------
+ * Astra layout reset (same pattern as 08 HTMX Template / 0.0 Template Page).
+ *
+ * Strips the theme's container, spacing and background so the chat starts
+ * flush under the navbar. Scoped to body.wp2b-chat-page only.
+ * ---------------------------------------------------------------------- */
+body.wp2b-chat-page #content {
+	display: contents !important;
+}
+
+body.wp2b-chat-page #content,
+body.wp2b-chat-page .site-content,
+body.wp2b-chat-page #content .ast-container,
+body.wp2b-chat-page .site-content .ast-container,
+body.wp2b-chat-page #primary,
+body.wp2b-chat-page .content-area,
+body.wp2b-chat-page #main,
+body.wp2b-chat-page .site-main,
+body.wp2b-chat-page .entry-content,
+body.wp2b-chat-page .ast-separate-container,
+body.wp2b-chat-page .ast-plain-container,
+body.wp2b-chat-page .ast-article-single,
+body.wp2b-chat-page .ast-article-post {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	min-height: 0 !important;
+}
+
+body.wp2b-chat-page #content .ast-container,
+body.wp2b-chat-page .site-content .ast-container {
+	max-width: none !important;
+	width: auto !important;
+}
+
+body.wp2b-chat-page .entry-header,
+body.wp2b-chat-page .ast-single-entry-banner,
+body.wp2b-chat-page .page-header,
+body.wp2b-chat-page .ast-archive-description {
+	display: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* -------------------------------------------------------------------------
+ * END RESET
+ * ---------------------------------------------------------------------- */
+
+.wp2bchat-wrap {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	background: var(--wp2bchat-paper, #fff);
+	color: var(--wp2bchat-ink, #111);
+	font-family: var(--wp2bchat-font, var(--wp2b-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif));
+}
+
+/* Header */
+.wp2bchat-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	/* Reserve the top-right corner for the round Aa button. */
+	padding: 1.25rem 4.5rem 0.75rem 1.25rem;
+	border-bottom: 0;
+	background: transparent;
+}
+
+.wp2bchat-header__title {
+	margin: 0;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 1.3);
+	font-weight: 600;
+	color: var(--wp2bchat-ink, #111);
+}
+
+.wp2bchat-header__notice {
+	width: 100%;
+	margin: 0;
+	font-size: var(--wp2bchat-ui-size, 0.875rem);
+}
+
+.wp2bchat-header__notice--warning {
+	color: #b45309;
+	background: #fef3c7;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+}
+
+/* Title and the source checkboxes share one line, aligned on the title
+   baseline; both wrap together on narrow screens. */
+.wp2bchat-header__left {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.35rem 0.9rem;
+	min-width: 0;
+}
+
+/* Checkbox group: two small pills that line up with the title text. */
+.wp2bchat-source {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.4rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.wp2bchat-source__option {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32rem;
+	margin: 0;
+	padding: 0.1rem 0.55rem 0.1rem 0.4rem;
+	border: 1px solid var(--wp2bchat-border, #e2ddd2);
+	border-radius: 999px;
+	background: transparent;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.8);
+	line-height: 1.5;
+	color: var(--wp2bchat-muted, #55524c);
+	cursor: pointer;
+	user-select: none;
+	transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.wp2bchat-source__option:hover {
+	border-color: var(--wp2bchat-muted, #55524c);
+}
+
+/* Checked pill: stronger text plus a tinted background. The :has() rule is
+   cosmetic; the input + span rule keeps the emphasis in older browsers. */
+.wp2bchat-source__option:has(input:checked) {
+	border-color: var(--wp2bchat-accent, #d97757);
+	background: color-mix(in srgb, var(--wp2bchat-accent, #d97757) 12%, transparent);
+}
+
+.wp2bchat-source__option input[type="checkbox"] {
+	margin: 0;
+	cursor: pointer;
+	accent-color: var(--wp2bchat-accent, #d97757);
+}
+
+.wp2bchat-source__option input:checked+span {
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font-weight: 600;
+}
+
+/* "RAG is the default and minimum source" note, shown when both boxes
+   are cleared and RAG is re-ticked for the visitor. */
+.wp2bchat-source__note {
+	flex-basis: 100%;
+	margin: 0.1rem 0 0;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.72);
+	line-height: 1.35;
+	color: var(--wp2bchat-muted, #6b6b6b);
+}
+
+.wp2bchat-source__note[hidden] {
+	display: none;
+}
+
+/* Messages — free-flowing centred column, no card around the transcript. */
+.wp2bchat-main {
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: var(--wp2bchat-max-width, 900px);
+	margin: 0 auto;
+	/* Leave room below the transcript for the fixed composer plus a 30px
+	   breathing gap. JS updates --wp2bchat-composer-space from the measured
+	   composer height; 10rem is the no-JS fallback. */
+	padding: 1.5rem 1.25rem var(--wp2bchat-composer-space, 12rem);
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	box-sizing: border-box;
+}
+
+.wp2bchat-messages {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	scroll-margin-bottom: 10rem;
+}
+
+/* Message row. Assistant replies sit on the page; user replies get a soft
+   right-aligned bubble, like ChatGPT and Claude. */
+.wp2bchat-message {
+	max-width: 100%;
+	padding: 0;
+	border-radius: 0;
+	background: transparent;
+	line-height: var(--wp2bchat-line-height, 1.55);
+	font-size: var(--wp2bchat-text-size, 1.640625rem);
+	animation: wp2bchat-fade-in 0.25s ease;
+	scroll-margin-bottom: 10rem;
+}
+
+/* Keep the role label for screen readers without adding a visible header. */
+.wp2bchat-message__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wp2bchat-message__body p:first-child {
+	margin-top: 0;
+}
+
+.wp2bchat-message__body p:last-child {
+	margin-bottom: 0;
+}
+
+/* Rendered Markdown in replies */
+.wp2bchat-message__body h1,
+.wp2bchat-message__body h2,
+.wp2bchat-message__body h3,
+.wp2bchat-message__body h4,
+.wp2bchat-message__body h5,
+.wp2bchat-message__body h6 {
+	margin: 0.75em 0 0.35em;
+	font-size: 1.15em;
+	line-height: 1.35;
+}
+
+.wp2bchat-message__body h1:first-child,
+.wp2bchat-message__body h2:first-child,
+.wp2bchat-message__body h3:first-child {
+	margin-top: 0;
+}
+
+.wp2bchat-message__body p,
+.wp2bchat-message__body ul,
+.wp2bchat-message__body ol,
+.wp2bchat-message__body blockquote,
+.wp2bchat-message__body pre {
+	margin: 0.5em 0;
+}
+
+.wp2bchat-message__body ul,
+.wp2bchat-message__body ol {
+	padding-left: 1.25rem;
+}
+
+.wp2bchat-message__body li+li {
+	margin-top: 0.2em;
+}
+
+.wp2bchat-message__body blockquote {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--wp2bchat-border, #d1d5db);
+	color: var(--wp2bchat-muted, #6b7280);
+}
+
+.wp2bchat-message__body code {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.06);
+	font-size: 0.875em;
+}
+
+.wp2bchat-message__body pre {
+	overflow-x: auto;
+	padding: 0.75rem;
+	border-radius: 8px;
+	background: rgba(0, 0, 0, 0.06);
+}
+
+.wp2bchat-message__body pre code {
+	padding: 0;
+	background: none;
+	white-space: pre;
+}
+
+.wp2bchat-message__body hr {
+	margin: 0.75em 0;
+	border: 0;
+	border-top: 1px solid var(--wp2bchat-border, #d1d5db);
+}
+
+html[data-theme="dark"] body.wp2b-chat-page .wp2bchat-message__body code,
+html[data-theme="dark"] body.wp2b-chat-page .wp2bchat-message__body pre {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.wp2bchat-message__body a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* Teletype replies: the caret printed after the last revealed character. */
+.wp2bchat-caret {
+	display: inline-block;
+	width: 0.55ch;
+	height: 1.05em;
+	margin-left: 0.06em;
+	vertical-align: -0.12em;
+	background: currentColor;
+	animation: wp2bchat-caret-blink 1s steps(1) infinite;
+}
+
+/* Keep icons and inline images small and uniform. */
+.wp2bchat-wrap img,
+.wp2bchat-wrap svg,
+.wp2bchat-wrap .dashicons {
+	width: 50px;
+	height: 50px;
+	max-width: 50px;
+	max-height: 50px;
+	object-fit: contain;
+	vertical-align: middle;
+}
+
+.wp2bchat-message--user {
+	align-self: flex-end;
+	max-width: min(var(--wp2bchat-bubble-width, 80%), 100%);
+	padding: 0.75rem 1.125rem;
+	background: var(--wp2bchat-assistant, #f5f2ea);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	border-radius: 1.25rem;
+	border-bottom-right-radius: 0.375rem;
+}
+
+.wp2bchat-message--assistant {
+	align-self: stretch;
+	max-width: 100%;
+	padding: 0;
+	background: transparent;
+	color: var(--wp2bchat-ink, #1f1e1d);
+	border-radius: 0;
+}
+
+/* Spinner */
+.wp2bchat-spinner {
+	display: none;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 0;
+	align-self: flex-start;
+	scroll-margin-bottom: 10rem;
+}
+
+.wp2bchat-spinner.htmx-request {
+	display: flex;
+}
+
+.wp2bchat-spinner__dot {
+	width: 14px;
+	height: 14px;
+	background: var(--wp2bchat-accent, #2563eb);
+	border-radius: 50%;
+	opacity: 0.4;
+	animation: wp2bchat-bounce 1.4s infinite ease-in-out both;
+}
+
+.wp2bchat-spinner__dot:nth-child(1) {
+	animation-delay: -0.32s;
+}
+
+.wp2bchat-spinner__dot:nth-child(2) {
+	animation-delay: -0.16s;
+}
+
+.wp2bchat-spinner__label {
+	font-size: calc(var(--wp2bchat-text-size, 1.640625rem) * 0.88);
+	color: var(--wp2bchat-muted, #6b7280);
+	margin-left: 0.25rem;
+}
+
+/* Tool-call spinner */
+.wp2bchat-tool-call {
+	align-self: flex-start;
+	max-width: 80%;
+	scroll-margin-bottom: 10rem;
+}
+
+.wp2bchat-spinner--tool {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	background: var(--wp2bchat-assistant, #f9fafb);
+	border: 1px solid var(--wp2bchat-border, #e5e7eb);
+	border-radius: 12px;
+	border-bottom-left-radius: 2px;
+}
+
+.wp2bchat-spinner--tool .wp2bchat-spinner__dot {
+	margin-top: 0.35rem;
+}
+
+.wp2bchat-spinner--tool .wp2bchat-spinner__label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin-left: 0;
+	font-size: var(--wp2bchat-text-size, 1.75rem);
+}
+
+.wp2bchat-spinner__title {
+	font-size: calc(var(--wp2bchat-text-size, 1.640625rem) * 1.05);
+	font-weight: 600;
+	color: var(--wp2bchat-ink, #1f2937);
+}
+
+.wp2bchat-spinner__meta {
+	font-size: calc(var(--wp2bchat-text-size, 1.640625rem) * 0.95);
+	color: var(--wp2bchat-muted, #6b7280);
+}
+
+.wp2bchat-spinner__meta code {
+	background: var(--wp2bchat-panel-soft, #f3f4f6);
+	padding: 0.1rem 0.35rem;
+	border-radius: 4px;
+	font-size: 0.9em;
+}
+
+/* Reference citation */
+.wp2bchat-citation {
+	margin-top: 0.75rem;
+	padding-top: 0.5rem;
+	border-top: 1px solid var(--wp2bchat-border, #e5e7eb);
+	font-size: calc(var(--wp2bchat-text-size, 1.640625rem) * 0.78);
+	color: var(--wp2bchat-muted, #6b7280);
+}
+
+.wp2bchat-citation code {
+	background: var(--wp2bchat-panel-soft, #f3f4f6);
+	padding: 0.1rem 0.35rem;
+	border-radius: 4px;
+}
+
+.wp2bchat-citation a {
+	color: var(--wp2bchat-accent, #2563eb);
+	text-decoration: none;
+}
+
+.wp2bchat-citation a:hover {
+	text-decoration: underline;
+}
+
+/* Footer / composer — fixed to the viewport, floating over the transcript. */
+.wp2bchat-footer {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 40;
+	padding: 2.5rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+	border-top: 0;
+	background: linear-gradient(to top,
+			var(--wp2bchat-paper, #fff) 0%,
+			var(--wp2bchat-paper, #fff) 55%,
+			transparent 100%);
+	pointer-events: none;
+}
+
+.wp2bchat-form {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	gap: 0.5rem;
+	width: 100%;
+	max-width: var(--wp2bchat-max-width, 900px);
+	margin: 0 auto;
+	padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+	border: 1px solid var(--wp2bchat-border, #e5e7eb);
+	border-radius: 1.75rem;
+	background: var(--wp2bchat-panel-input, #fff);
+	box-shadow: 0 4px 24px rgba(31, 30, 29, 0.08);
+	box-sizing: border-box;
+	pointer-events: auto;
+}
+
+/* The hidden history input is wrapped in a div; keep it out of the flex row. */
+.wp2bchat-history-wrapper {
+	display: none;
+}
+
+.wp2bchat-input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	box-sizing: border-box;
+	resize: none;
+	padding: 0.375rem 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--wp2bchat-ink, #1f2937);
+	font-size: var(--wp2bchat-text-size, 1.640625rem);
+	line-height: 1.45;
+	max-height: 200px;
+	min-height: 28px;
+	transition: border-color 0.15s ease;
+}
+
+.wp2bchat-input:focus {
+	outline: none;
+	border: 0;
+	box-shadow: none;
+}
+
+/* Higher specificity than the theme's generic button rules. */
+.wp2bchat-form .wp2bchat-send {
+	--wp2bchat-send-size: 36px;
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: var(--wp2bchat-send-size);
+	height: var(--wp2bchat-send-size);
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--wp2bchat-accent, #2563eb);
+	color: var(--wp2bchat-accent-ink, #c8bf10);
+	cursor: pointer;
+	line-height: 0;
+	transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+/* Draw the up arrow as text so it cannot be hidden by an SVG theme rule.
+   The glyph is 75% of the button height. */
+.wp2bchat-form .wp2bchat-send::before {
+	content: "\2191";
+	display: block;
+	font-size: calc(var(--wp2bchat-send-size) * 0.75);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--wp2bchat-accent-ink, #bc2323);
+}
+
+.wp2bchat-form .wp2bchat-send:hover {
+	filter: brightness(0.94);
+}
+
+.wp2bchat-form .wp2bchat-send:active {
+	transform: scale(0.98);
+}
+
+.wp2bchat-form .wp2bchat-send:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Voice bar — a wide dictation button under the composer. */
+.wp2bchat-voice-bar {
+	width: 100%;
+	max-width: var(--wp2bchat-max-width, 900px);
+	margin: 0.5rem auto 0;
+	padding: 0 0.25rem;
+	box-sizing: border-box;
+	pointer-events: auto;
+}
+
+.wp2bchat-voice {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	width: 100%;
+	padding: 0.55rem 1rem;
+	border: 1px solid var(--wp2bchat-accent, #d97757);
+	border-radius: 999px;
+	background: var(--wp2bchat-panel-bg, #fbfaf7);
+	color: var(--wp2bchat-accent, #d97757);
+	font-weight: 600;
+	line-height: 1.3;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wp2bchat-voice:hover,
+.wp2bchat-voice:focus-visible {
+	background: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent-ink, #ffffff);
+}
+
+.wp2bchat-voice__dot {
+	flex: 0 0 auto;
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.75;
+}
+
+.wp2bchat-voice.is-listening {
+	background: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent-ink, #ffffff);
+}
+
+.wp2bchat-voice.is-listening .wp2bchat-voice__dot {
+	opacity: 1;
+	animation: wp2bchat-bounce 1s infinite ease-in-out;
+}
+
+.wp2bchat-voice.is-unavailable {
+	border-color: var(--wp2bchat-border, #e2ddd2);
+	color: var(--wp2bchat-muted, #55524c);
+	cursor: not-allowed;
+}
+
+.wp2bchat-voice.is-unavailable:hover {
+	background: var(--wp2bchat-panel-bg, #fbfaf7);
+	color: var(--wp2bchat-muted, #55524c);
+}
+
+.wp2bchat-voice__status {
+	margin: 0.35rem 0 0;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.9);
+	line-height: 1.35;
+	text-align: center;
+	color: var(--wp2bchat-muted, #55524c);
+}
+
+.wp2bchat-voice__status[hidden] {
+	display: none;
+}
+
+/* Actions row — sits under the composer, inside the fixed footer, so the
+   input is lifted off the bottom edge and both stay inside 100dvh. */
+.wp2bchat-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	width: 100%;
+	max-width: var(--wp2bchat-max-width, 900px);
+	margin: 0.5rem auto 0;
+	padding: 0 0.25rem;
+	box-sizing: border-box;
+	pointer-events: auto;
+}
+
+/* Admin-only RAG tools (upload a transcript, rebuild index.md). */
+.wp2bchat-actions__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-right: auto;
+}
+
+.wp2bchat-rag-form {
+	display: inline-flex;
+	margin: 0;
+}
+
+.wp2bchat-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.85rem;
+	border: 1px dashed var(--wp2bchat-border, #e2ddd2);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--wp2bchat-muted, #55524c);
+	font-size: var(--wp2bchat-ui-size, 0.875rem);
+	line-height: 1.3;
+	cursor: pointer;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.wp2bchat-tool:hover,
+.wp2bchat-tool:focus-visible {
+	color: var(--wp2bchat-ink, #1f1e1d);
+	border-color: var(--wp2bchat-accent, #d97757);
+}
+
+/* Primary RAG actions: accent fill with white text, same as the send button. */
+.wp2bchat-tool--primary {
+	border: 1px solid var(--wp2bchat-accent, #d97757);
+	border-style: solid;
+	background: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent-ink, #ffffff);
+	font-weight: 600;
+}
+
+.wp2bchat-tool--primary:hover,
+.wp2bchat-tool--primary:focus-visible {
+	background: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent-ink, #ffffff);
+	filter: brightness(0.92);
+}
+
+/* Upload / index result, shown under the composer. */
+.wp2bchat-rag-notice {
+	flex-basis: 100%;
+	width: 100%;
+	margin: 0 0 0.25rem;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.9);
+	line-height: 1.35;
+	color: var(--wp2bchat-muted, #55524c);
+}
+
+.wp2bchat-rag-notice--success {
+	color: var(--wp2bchat-ink, #1f1e1d);
+}
+
+.wp2bchat-rag-notice--error {
+	color: #b42318;
+}
+
+.wp2bchat-rag-notice--warning {
+	color: #8a5a00;
+}
+
+.wp2bchat-download {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.85rem;
+	border: 1px solid var(--wp2bchat-border, #e2ddd2);
+	border-radius: 999px;
+	background: var(--wp2bchat-panel-bg, #fbfaf7);
+	color: var(--wp2bchat-muted, #55524c);
+	font-size: var(--wp2bchat-ui-size, 0.875rem);
+	line-height: 1.3;
+	cursor: pointer;
+	transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.wp2bchat-download::before {
+	content: "\2193";
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wp2bchat-download:hover,
+.wp2bchat-download:focus-visible {
+	color: var(--wp2bchat-ink, #1f1e1d);
+	border-color: var(--wp2bchat-accent, #d97757);
+}
+
+/* Reset */
+.wp2bchat-reset-form {
+	display: inline;
+}
+
+.wp2bchat-reset {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: var(--wp2bchat-ui-size, 0.8125rem);
+	color: var(--wp2bchat-muted, #6b7280);
+	cursor: pointer;
+	text-decoration: underline;
+}
+
+.wp2bchat-reset:hover {
+	color: var(--wp2bchat-ink, #1f2937);
+}
+
+.wp2bchat-reset--top {
+	padding: 0.375rem 0.75rem;
+	border: 1px solid var(--wp2bchat-border, #d1d5db);
+	border-radius: 8px;
+	background: var(--wp2bchat-panel-soft, #f3f4f6);
+	color: var(--wp2bchat-ink, #1f2937);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wp2bchat-reset--top:hover {
+	background: var(--wp2bchat-border, #e5e7eb);
+}
+
+/* Appearance panel — round Aa button and its settings popover. */
+.wp2bchat-style-button {
+	position: absolute;
+	z-index: 80;
+	right: 12px;
+	top: 12px;
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	border: 1px solid var(--wp2bchat-border, #e0dbcf);
+	border-radius: 50%;
+	background: var(--wp2bchat-panel-bg, #fbfaf7);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	box-shadow: 0 6px 22px rgba(31, 30, 29, 0.16);
+	font: 500 15px/1 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	cursor: pointer;
+	transition: border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.wp2bchat-style-button:hover {
+	border-color: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent, #d97757);
+	transform: translateY(-1px);
+}
+
+.wp2bchat-style-button:focus-visible {
+	outline: 2px solid var(--wp2bchat-accent, #d97757);
+	outline-offset: 2px;
+}
+
+.wp2bchat-style-button[aria-expanded="true"] {
+	border-color: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent, #d97757);
+}
+
+.wp2bchat-style-panel {
+	position: absolute;
+	z-index: 81;
+	right: 12px;
+	top: 66px;
+	display: flex;
+	flex-direction: column;
+	width: 360px;
+	max-height: calc(100dvh - 90px);
+	border: 1px solid var(--wp2bchat-border, #e0dbcf);
+	border-radius: 14px;
+	background: var(--wp2bchat-panel-bg, #fbfaf7);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	box-shadow: 0 18px 50px rgba(31, 30, 29, 0.24);
+	font: 12.5px/1.45 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+}
+
+.wp2bchat-style-panel[hidden] {
+	display: none;
+}
+
+.wp2bchat-sp-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 13px;
+	border-bottom: 1px solid var(--wp2bchat-border, #ece7dc);
+}
+
+.wp2bchat-sp-head h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: block;
+	font: 600 13px/1.2 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	color: var(--wp2bchat-ink, #1f1e1d);
+}
+
+.wp2bchat-sp-head select,
+.wp2bchat-sp-foot button {
+	padding: 5px 9px;
+	border: 1px solid var(--wp2bchat-border, #e0dbcf);
+	border-radius: 7px;
+	background: var(--wp2bchat-panel-input, #fffdfa);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font: 12.5px/1.3 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	cursor: pointer;
+}
+
+.wp2bchat-sp-head select:focus-visible,
+.wp2bchat-sp-foot button:focus-visible {
+	outline: 2px solid var(--wp2bchat-accent, #d97757);
+	outline-offset: 1px;
+}
+
+.wp2bchat-sp-close {
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 50%;
+	background: none;
+	color: var(--wp2bchat-muted, #8c877c);
+	font: 14px/1 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	cursor: pointer;
+}
+
+.wp2bchat-sp-close:hover {
+	border-color: var(--wp2bchat-border, #e0dbcf);
+	color: var(--wp2bchat-ink, #1f1e1d);
+}
+
+.wp2bchat-sp-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 2px 13px 12px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+.wp2bchat-sp-group {
+	padding: 11px 0;
+	border-bottom: 1px solid var(--wp2bchat-border, #ece7dc);
+}
+
+.wp2bchat-sp-group:last-child {
+	border-bottom: 0;
+}
+
+.wp2bchat-sp-group h3 {
+	margin: 0 0 8px;
+	color: var(--wp2bchat-muted, #8c877c);
+	font: 700 9.5px/1.2 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.wp2bchat-sp-group h3 .wp2bchat-sp-tag {
+	margin-left: 6px;
+	color: var(--wp2bchat-accent, #d97757);
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+
+.wp2bchat-sp-row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 2px 10px;
+	align-items: baseline;
+	margin: 9px 0;
+}
+
+.wp2bchat-sp-row label {
+	color: var(--wp2bchat-muted, #55524c);
+}
+
+.wp2bchat-sp-row>* {
+	min-width: 0;
+}
+
+.wp2bchat-sp-row output {
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font-variant-numeric: tabular-nums;
+	font-size: 11.5px;
+}
+
+.wp2bchat-sp-row input[type="range"] {
+	grid-column: 1 / -1;
+	width: 100%;
+	margin: 3px 0 0;
+	accent-color: var(--wp2bchat-accent, #d97757);
+}
+
+.wp2bchat-sp-row select {
+	grid-column: 1 / -1;
+	width: 100%;
+	margin-top: 4px;
+	padding: 5px 8px;
+	border: 1px solid var(--wp2bchat-border, #e0dbcf);
+	border-radius: 7px;
+	background: var(--wp2bchat-panel-input, #fffdfa);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font: 12px/1.4 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+	cursor: pointer;
+}
+
+.wp2bchat-sp-row select:focus-visible {
+	outline: 2px solid var(--wp2bchat-accent, #d97757);
+	outline-offset: 1px;
+}
+
+.wp2bchat-sp-colors label {
+	display: grid;
+	grid-template-columns: 26px 1fr auto;
+	gap: 8px;
+	align-items: center;
+	padding: 2px 0;
+}
+
+.wp2bchat-sp-colors .wp2bchat-sp-swatch-label {
+	overflow: hidden;
+	color: var(--wp2bchat-muted, #55524c);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wp2bchat-sp-colors input[type="color"] {
+	width: 26px;
+	height: 22px;
+	padding: 0;
+	border: 1px solid var(--wp2bchat-border, #e0dbcf);
+	border-radius: 6px;
+	background: none;
+	cursor: pointer;
+}
+
+.wp2bchat-sp-colors .wp2bchat-sp-hex {
+	color: var(--wp2bchat-muted, #8c877c);
+	font: 11px/1 var(--wp2bchat-font, var(--wp2b-sans, sans-serif));
+}
+
+.wp2bchat-sp-foot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 13px;
+	border-top: 1px solid var(--wp2bchat-border, #ece7dc);
+}
+
+.wp2bchat-sp-foot .wp2bchat-sp-spacer {
+	flex: 1;
+}
+
+/* Animations */
+@keyframes wp2bchat-caret-blink {
+
+	0%,
+	49% {
+		opacity: 1;
+	}
+
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes wp2bchat-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes wp2bchat-bounce {
+
+	0%,
+	80%,
+	100% {
+		transform: scale(0.6);
+		opacity: 0.4;
+	}
+
+	40% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* ================================================================
+   Feedback bar
+   ================================================================ */
+
+.wp2bchat-feedback {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0.75rem 0 0;
+	padding-top: 0.6rem;
+	border-top: 1px solid var(--wp2bchat-border, #e2ddd2);
+}
+
+.wp2bchat-feedback__label {
+	color: var(--wp2bchat-muted, #55524c);
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.78);
+}
+
+.wp2bchat-feedback__btn,
+.wp2bchat-feedback__send {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var(--wp2bchat-border, #e2ddd2);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font: inherit;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.8);
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.wp2bchat-feedback__btn:hover,
+.wp2bchat-feedback__send:hover {
+	border-color: var(--wp2bchat-accent, #d97757);
+	color: var(--wp2bchat-accent, #d97757);
+}
+
+.wp2bchat-feedback__btn[aria-pressed="true"] {
+	border-color: var(--wp2bchat-accent, #d97757);
+	background: color-mix(in srgb, var(--wp2bchat-accent, #d97757) 12%, transparent);
+	color: var(--wp2bchat-accent, #d97757);
+}
+
+.wp2bchat-feedback__btn:disabled {
+	cursor: default;
+	opacity: 0.7;
+}
+
+.wp2bchat-feedback__note {
+	display: flex;
+	flex-basis: 100%;
+	gap: 0.5rem;
+	margin-top: 0.25rem;
+}
+
+/* The author display rule above would otherwise override the hidden attribute. */
+.wp2bchat-feedback__note[hidden] {
+	display: none;
+}
+
+.wp2bchat-feedback__input {
+	flex: 1 1 14rem;
+	min-width: 0;
+	padding: 0.35rem 0.55rem;
+	border: 1px solid var(--wp2bchat-border, #e2ddd2);
+	border-radius: 0.5rem;
+	background: var(--wp2bchat-panel-input, #fffdfa);
+	color: var(--wp2bchat-ink, #1f1e1d);
+	font: inherit;
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.8);
+}
+
+.wp2bchat-feedback__status {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--wp2bchat-muted, #55524c);
+	font-size: calc(var(--wp2bchat-ui-size, 0.875rem) * 0.78);
+}
+
+.wp2bchat-feedback__status--error {
+	color: #b32d2e;
+}
+
+/* Media queries */
+
+@media (prefers-reduced-motion: reduce) {
+	.wp2bchat-caret {
+		display: none;
+	}
+}
+
+@media (max-width: 520px) {
+	.wp2bchat-header {
+		padding-right: 4.25rem;
+	}
+
+	.wp2bchat-style-panel {
+		right: 8px;
+		left: 8px;
+		width: auto;
+		top: 66px;
+		bottom: auto;
+		max-height: calc(100dvh - 90px);
+	}
+}
+
+@media print {
+
+	.wp2bchat-style-button,
+	.wp2bchat-style-panel,
+	.wp2bchat-footer {
+		display: none !important;
+	}
+
+	.wp2bchat-main {
+		padding-bottom: 0;
+	}
+}
+
+@media (max-height: 640px) {
+	/* Keep the composer and the actions row inside a short viewport
+	   instead of losing the button under the fold. */
+	.wp2bchat-footer {
+		padding-top: 1rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.wp2bchat-main {
+		/* Use the measured composer + actions height, same as desktop. */
+		padding: 1.25rem 1rem var(--wp2bchat-composer-space, 11rem);
+	}
+
+	.wp2bchat-footer {
+		padding: 2rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+	}
+
+	.wp2bchat-form {
+		border-radius: 1.375rem;
+	}
+
+	.wp2bchat-message--user {
+		max-width: 92%;
+	}
+}

@@ -1,0 +1,278 @@
+/**
+ * OpenRouter screen — component styles.
+ *
+ * Shipped layout and colours. Site tweaks and the 18px text floor live in
+ * custom.css, which loads after this file.
+ *
+ * Map: .wp2bor-wrap (page), .wp2bor-grid (columns), .wp2bor-card (panels),
+ * .wp2bor-summary (status rows), .wp2bor-input-row (fields),
+ * .wp2bor-badge (status pill), .wp2bor-code (example), .wp2bor-danger.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Page shell and headings
+ * 2. Grid and cards
+ * 3. Form fields
+ * 4. Summary and status badges
+ * 5. Test and action panels
+ * 6. Danger actions and footnote
+ * 7. Responsive adjustments
+ */
+
+.wp2bor-wrap {
+	max-width: 1200px;
+}
+
+.wp2bor-wrap h1.title {
+	margin: 0 0 12px;
+	color: #1d4e89;
+	font-size: 2.1rem;
+	font-weight: 700;
+}
+
+.wp2bor-lede {
+	max-width: 1000px;
+	font-size: 1.05rem;
+	line-height: 1.6;
+	color: #3c434a;
+}
+
+.wp2bor-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+	margin-top: 20px;
+}
+
+.wp2bor-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 10px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+	padding: 22px;
+	margin-bottom: 20px;
+}
+
+.wp2bor-card h2 {
+	margin-top: 0;
+	color: #1d4e89;
+	font-size: 1.45rem;
+}
+
+.wp2bor-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.wp2bor-input-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.wp2bor-input-row .regular-text {
+	flex: 1 1 320px;
+	max-width: 460px;
+}
+
+.wp2bor-secret-input {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: 0.04em;
+}
+
+.wp2bor-card .description {
+	display: block;
+	max-width: 720px;
+	margin-top: 6px;
+}
+
+.wp2bor-inline-check {
+	margin: 6px 0 16px;
+	padding: 10px 12px;
+	background: #fdf5f5;
+	border: 1px solid #f0c9c9;
+	border-radius: 8px;
+}
+
+.wp2bor-summary {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+	margin: 16px 0;
+}
+
+.wp2bor-summary-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border-radius: 8px;
+}
+
+.wp2bor-summary-label {
+	font-weight: 600;
+	color: #3c434a;
+}
+
+.wp2bor-summary-value {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	color: #1d2327;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.wp2bor-badge {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.wp2bor-badge-ok {
+	background: #d1f0dd;
+	color: #0a5c32;
+}
+
+.wp2bor-badge-bad {
+	background: #fbd5d5;
+	color: #8a1f1f;
+}
+
+.wp2bor-badge-warn {
+	background: #fdf0c8;
+	color: #6b4b00;
+}
+
+.wp2bor-last-test {
+	padding: 10px 12px;
+	border-radius: 8px;
+	margin: 4px 0 16px;
+}
+
+.wp2bor-last-test.is-ok {
+	background: #edf8f1;
+	border: 1px solid #b8e2c7;
+}
+
+.wp2bor-last-test.is-bad {
+	background: #fdf0f0;
+	border: 1px solid #f0c9c9;
+}
+
+.wp2bor-last-test .description {
+	margin: 4px 0 0;
+}
+
+.wp2bor-test-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding-top: 14px;
+	border-top: 1px solid #dcdcde;
+}
+
+.wp2bor-test-form .description {
+	margin: 0;
+	flex: 1 1 260px;
+}
+
+.wp2bor-code {
+	margin: 12px 0;
+	padding: 14px 16px;
+	background: #1d2327;
+	color: #f0f0f1;
+	border-radius: 8px;
+	overflow-x: auto;
+	font-size: 0.88rem;
+	line-height: 1.55;
+}
+
+.wp2bor-code code {
+	background: transparent;
+	color: inherit;
+}
+
+.wp2bor-danger-title {
+	color: #8a1f1f !important;
+}
+
+.wp2bor-action-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.wp2bor-action-grid form {
+	display: flex;
+	flex-direction: column;
+	padding: 14px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.wp2bor-action-grid .button-hero {
+	width: 100%;
+	text-align: center;
+}
+
+.wp2bor-action-grid .description {
+	margin: 10px 0 0;
+}
+
+.wp2bor-danger-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.button.wp2bor-danger {
+	color: #8a1f1f;
+	border-color: #8a1f1f;
+}
+
+.button.wp2bor-danger:hover,
+.button.wp2bor-danger:focus {
+	background: #8a1f1f;
+	border-color: #8a1f1f;
+	color: #fff;
+}
+
+.button.wp2bor-danger[disabled] {
+	color: #a7aaad;
+	border-color: #dcdcde;
+}
+
+.wp2bor-footnote {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid #dcdcde;
+	color: #646970;
+}
+
+/* Media queries */
+
+@media (max-width: 1100px) {
+	.wp2bor-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 900px) {
+	.wp2bor-action-grid {
+		grid-template-columns: 1fr;
+	}
+}

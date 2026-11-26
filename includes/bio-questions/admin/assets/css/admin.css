@@ -1,0 +1,145 @@
+/**
+ * BIO Questions admin styles.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Page shell and header
+ * 2. Summary cards
+ * 3. Tables and inline forms
+ * 4. Upload form
+ * 5. Responsive adjustments
+ */
+
+.bio-questions-wrap {
+	max-width: 1180px;
+}
+
+.bio-questions-header {
+	margin: 20px 0 24px;
+}
+
+.bio-questions-eyebrow {
+	margin: 0 0 4px;
+	color: #646970;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.bio-questions-lede {
+	max-width: 760px;
+	color: #50575e;
+	font-size: 15px;
+}
+
+.bio-questions-summary {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0 0 24px;
+}
+
+.bio-questions-stat {
+	padding: 16px 18px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.bio-questions-stat-value {
+	display: block;
+	color: #1d2327;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.bio-questions-stat-label {
+	display: block;
+	margin-top: 4px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.bio-questions-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.bio-questions-card,
+.bio-questions-table-card {
+	padding: 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.bio-questions-card h2,
+.bio-questions-table-card h2 {
+	margin-top: 0;
+}
+
+.bio-questions-inline-form {
+	display: inline-block;
+	margin: 0 8px 8px 0;
+}
+
+.bio-questions-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.bio-questions-table-wrap {
+	overflow-x: auto;
+}
+
+.bio-questions-table code {
+	white-space: nowrap;
+}
+
+.bio-questions-files-table td {
+	vertical-align: middle;
+}
+
+.bio-questions-file-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.bio-questions-file-actions .bio-questions-inline-form {
+	margin: 0;
+}
+
+.bio-questions-file-actions .button-link-delete {
+	padding: 0 8px;
+}
+
+.bio-questions-upload-form {
+	margin-bottom: 16px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.bio-questions-upload-form .form-table th {
+	width: 180px;
+}
+
+/* Media queries */
+
+@media (max-width: 782px) {
+	.bio-questions-summary,
+	.bio-questions-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.bio-questions-upload-form .form-table th {
+		width: auto;
+	}
+}

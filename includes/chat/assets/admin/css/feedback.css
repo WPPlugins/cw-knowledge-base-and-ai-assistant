@@ -1,0 +1,90 @@
+/**
+ * Chat Feedback admin screen — component styles.
+ *
+ * Overrides and the 18px text floor live in feedback-custom.css, which loads
+ * after this file.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Component variables
+ * 2. Summary statistics
+ * 3. Export and action rows
+ * 4. Feedback table
+ * 5. Inline forms
+ */
+
+.wp2bchat-feedback-admin {
+	--wp2bchat-feedback-gap: 1rem;
+	--wp2bchat-feedback-radius: 8px;
+	--wp2bchat-feedback-border: #dcdcde;
+	--wp2bchat-feedback-bg: #ffffff;
+	--wp2bchat-feedback-muted: #646970;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--wp2bchat-feedback-gap);
+	margin: 1rem 0;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-stats > div {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--wp2bchat-feedback-border);
+	border-radius: var(--wp2bchat-feedback-radius);
+	background: var(--wp2bchat-feedback-bg);
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-stats strong {
+	display: block;
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-export {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-table {
+	margin-top: 1rem;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-table td {
+	vertical-align: top;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-table details {
+	max-width: 52rem;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-table summary {
+	cursor: pointer;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-table p {
+	margin: 0.5rem 0;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-approve {
+	margin-top: 0.75rem;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-approve textarea {
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp2bchat-feedback-admin .wp2bchat-feedback-inline-form {
+	margin: 0;
+}

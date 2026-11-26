@@ -1,0 +1,75 @@
+/* ================================================================
+   RAG — CUSTOM STYLES  (this is the file you edit)
+   ================================================================
+
+   Loads after assets/css/admin.css on the RAG screen only, so
+   rules here win without !important.
+
+   HOW TO EDIT
+   1. Text size .......... --wp2brag-text-min below (18px)
+   2. Colours / spacing .. add a scoped rule in section 4, or edit
+						   the --wp2brag-* variables in admin.css
+   3. Anything else ...... inspect the element, copy its class,
+						   add a rule in section 4
+
+   Text never drops below 18px: section 2 enforces that, even
+   against the active admin skin. Delete this file to return to
+   the plain component styles.
+   ================================================================ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Text size
+ * 2. 18px text floor
+ * 3. Colour overrides
+ * 4. Site-specific overrides
+ */
+
+/* ----------------------------------------------------------------
+   1. TEXT SIZE
+   ---------------------------------------------------------------- */
+.wp2brag-settings {
+	--wp2brag-text-min: 18px;
+}
+
+/* ----------------------------------------------------------------
+   2. 18px TEXT FLOOR  (do not remove)
+
+   The active admin skin loads later and shrinks .description to
+   12px. This scoped !important rule guarantees at least 18px for
+   every text element and leaves larger text alone.
+
+   Headings and .dashicons icons are excluded on purpose.
+   ---------------------------------------------------------------- */
+.wp2brag-settings :is(
+	p, span, a, li, dt, dd, label, legend, caption, figcaption,
+	blockquote, summary, details, td, th,
+	code, kbd, samp, pre, small, strong, em, b, i, u, s,
+	mark, abbr, time, cite, q,
+	button, input, select, textarea,
+	.description, .button
+):not(.dashicons):not(.dashicons-before) {
+	font-size: max(var(--wp2brag-text-min), 1em) !important;
+}
+
+/* ----------------------------------------------------------------
+   3. SHIPPED OVERRIDES  (title and badge sizes)
+
+   These are the default tweaks on top of the component styles.
+   Change them here, or leave them alone and add rules in section 4.
+   ---------------------------------------------------------------- */
+
+/* Page title. */
+.wp2brag-settings > h1 {
+	font-size: max(var(--wp2brag-text-min), var(--wp2brag-font-size-wrap-h1));
+}
+
+/* Card headings ("Location", "Catalog"). */
+.wp2brag-settings .wp2brag-card h2 {
+	font-size: max(var(--wp2brag-text-min), var(--wp2brag-font-size-card-title));
+}
+
+/* ----------------------------------------------------------------
+   4. YOUR OWN RULES
+   Add site-specific tweaks below, scoped to .wp2brag-settings.
+   ---------------------------------------------------------------- */

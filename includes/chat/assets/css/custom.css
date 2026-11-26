@@ -1,0 +1,189 @@
+/* ================================================================
+   CHAT — CUSTOM STYLES  (this is the file you edit)
+   ================================================================
+
+   Loads after assets/css/wp2b-chat.css on the chat page only, so
+   rules here normally win. The Aa panel writes colour tokens inline
+   on the body, so section 4 uses !important for those colours.
+
+   HOW TO EDIT
+   1. Text size .......... --wp2bchat-text-min below (18px)
+	  The Aa panel can still make text larger.
+   2. Theme colours ...... section 4 at the end of this file
+   3. Anything else ...... inspect the element, copy its class,
+						   add a rule in section 4
+
+   Text never drops below 18px: section 2 enforces that, even
+   against the theme. Delete this file to return to the plain
+   component styles.
+   ================================================================ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Text size
+ * 2. 18px text floor
+ * 3. Colour tokens
+ * 4. Site-specific overrides
+ */
+
+/* ----------------------------------------------------------------
+   1. TEXT SIZE
+   ---------------------------------------------------------------- */
+body.wp2b-chat-page {
+	--wp2bchat-text-min: 18px;
+
+	/* Defaults for the Aa panel. The panel can raise these. */
+	--wp2bchat-text-size: 18px;
+	--wp2bchat-ui-size: 18px;
+}
+
+/* ----------------------------------------------------------------
+   2. 18px TEXT FLOOR  (do not remove)
+
+   A theme or another plugin can shrink text below 18px. This
+   scoped !important rule guarantees at least 18px and uses 1em so
+   larger text — including the Aa panel's size — is left alone.
+
+   Headings and .dashicons icons are excluded on purpose.
+   ---------------------------------------------------------------- */
+.wp2bchat-wrap :is(p, span, a, li, dt, dd, label, legend, caption, figcaption,
+	blockquote, summary, details, td, th,
+	code, kbd, samp, pre, small, strong, em, b, i, u, s,
+	mark, abbr, time, cite, q,
+	button, input, select, textarea,
+	.description, .button):not(.dashicons):not(.dashicons-before) {
+	font-size: max(var(--wp2bchat-text-min), 1em) !important;
+}
+
+/* ----------------------------------------------------------------
+   3. Aa PANEL SCALING (shipped defaults)
+
+   Keeps derived sizes relative to the Aa size and never below
+   --wp2bchat-text-min. Change these only if you change the panel.
+   ---------------------------------------------------------------- */
+
+/* Header notice and source controls. */
+.wp2bchat-header__notice,
+.wp2bchat-source__option,
+.wp2bchat-source__note {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-ui-size, 0.875rem) * 0.8));
+}
+
+.wp2bchat-source__note {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-ui-size, 0.875rem) * 0.72));
+}
+
+/* Message bubbles and their role label. */
+.wp2bchat-message {
+	font-size: max(var(--wp2bchat-text-min), var(--wp2bchat-text-size, 1.125rem));
+}
+
+.wp2bchat-message__label {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-ui-size, 0.875rem) * 0.86));
+}
+
+/* Inline code inside replies. */
+.wp2bchat-message__body code {
+	font-size: max(var(--wp2bchat-text-min), 0.875em);
+}
+
+/* Thinking spinner text. */
+.wp2bchat-spinner__label {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-text-size, 1.125rem) * 0.88));
+}
+
+.wp2bchat-spinner--tool .wp2bchat-spinner__label {
+	font-size: max(var(--wp2bchat-text-min), var(--wp2bchat-text-size, 1.125rem));
+}
+
+.wp2bchat-spinner__meta {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-text-size, 1.125rem) * 0.95));
+}
+
+.wp2bchat-spinner__meta code {
+	font-size: max(var(--wp2bchat-text-min), 0.9em);
+}
+
+/* Citation line at the bottom of a reply. */
+.wp2bchat-citation {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-text-size, 1.125rem) * 0.78));
+}
+
+.wp2bchat-citation code {
+	font-size: max(var(--wp2bchat-text-min), 0.9em);
+}
+
+/* Feedback bar. */
+.wp2bchat-feedback__label,
+.wp2bchat-feedback__status {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-ui-size, 0.875rem) * 0.78));
+}
+
+.wp2bchat-feedback__btn,
+.wp2bchat-feedback__send,
+.wp2bchat-feedback__input {
+	font-size: max(var(--wp2bchat-text-min),
+			calc(var(--wp2bchat-ui-size, 0.875rem) * 0.8));
+}
+
+/* Composer input and reset link. */
+.wp2bchat-input {
+	font-size: max(var(--wp2bchat-text-min), var(--wp2bchat-text-size, 1.125rem));
+}
+
+.wp2bchat-reset {
+	font-size: max(var(--wp2bchat-text-min),
+			var(--wp2bchat-ui-size, 0.8125rem));
+}
+
+/* Errors and empty states. */
+.wp2bchat-error {
+	font-size: var(--wp2bchat-text-min);
+}
+
+/* ----------------------------------------------------------------
+   4. YOUR CUSTOM SETTINGS — ANTHROPIC THEME (DEFAULT)
+
+   This is the block to edit. Change the values below to restyle the
+   chat. The Anthropic palette is the default; the comments make each
+   value easy to find.
+
+   These colour tokens use !important so they win over the Aa panel's
+   saved colour settings. Remove !important from a token if you want
+   the Aa panel to control that colour instead.
+   ---------------------------------------------------------------- */
+
+body.wp2b-chat-page {
+	/* Page and surfaces */
+	--wp2bchat-paper: #f0eee6 !important;       /* Page background */
+	--wp2bchat-panel-bg: #fbfaf7 !important;    /* Aa panel background */
+	--wp2bchat-panel-soft: #ece7dc !important;  /* Soft surfaces */
+	--wp2bchat-panel-input: #fffdfa !important; /* Composer input */
+
+	/* Text */
+	--wp2bchat-ink: #1f1e1d !important;         /* Main text */
+	--wp2bchat-muted: #55524c !important;       /* Secondary text */
+
+	/* Accent and messages */
+	--wp2bchat-accent: #d97757 !important;      /* Send button / accents */
+	--wp2bchat-accent-ink: #ffffff !important;  /* Text on accent */
+	--wp2bchat-assistant: #f5f2ea !important;   /* User message bubble */
+	--wp2bchat-border: #e2ddd2 !important;      /* Borders */
+}
+
+/* Optional: a separate send-button colour. */
+/* .wp2bchat-form .wp2bchat-send {
+	background-color: #d97757 !important;
+} */
+
+/* Optional: header title colour. */
+/* body.wp2b-chat-page .wp2bchat-header__title {
+	color: #1f1e1d;
+} */

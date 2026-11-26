@@ -1,0 +1,107 @@
+/**
+ * Knowledge Base Report admin screen — component styles.
+ *
+ * Overrides and the 18px text floor live in report-custom.css, which loads
+ * after this file.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Component variables
+ * 2. Intro and action rows
+ * 3. Summary statistics
+ * 4. Grid and cards
+ * 5. Tables and states
+ * 6. Notes
+ */
+
+.wp2bchat-report-admin {
+	--wp2bchat-report-gap: 1rem;
+	--wp2bchat-report-radius: 8px;
+	--wp2bchat-report-border: #dcdcde;
+	--wp2bchat-report-bg: #ffffff;
+	--wp2bchat-report-muted: #646970;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-intro {
+	max-width: 60rem;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1rem 0;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--wp2bchat-report-gap);
+	margin: 1rem 0;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-stats > div {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--wp2bchat-report-border);
+	border-radius: var(--wp2bchat-report-radius);
+	background: var(--wp2bchat-report-bg);
+}
+
+.wp2bchat-report-admin .wp2bchat-report-stats strong {
+	display: block;
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: var(--wp2bchat-report-gap);
+	margin: 1rem 0 2rem;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-card {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--wp2bchat-report-border);
+	border-radius: var(--wp2bchat-report-radius);
+	background: var(--wp2bchat-report-bg);
+}
+
+.wp2bchat-report-admin .wp2bchat-report-card h2 {
+	margin-top: 0;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-card p {
+	margin: 0.45rem 0;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-table {
+	margin-top: 0.5rem;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-table td {
+	vertical-align: top;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-state {
+	display: inline-block;
+	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-state--ok {
+	background: #edfaef;
+	color: #116329;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-state--bad {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.wp2bchat-report-admin .wp2bchat-report-note {
+	margin-top: 2rem;
+}

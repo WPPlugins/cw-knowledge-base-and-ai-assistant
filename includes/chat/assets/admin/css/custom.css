@@ -1,0 +1,36 @@
+/* ================================================================
+   CHAT — WP-ADMIN CUSTOM STYLES  (this is the file you edit)
+   ================================================================
+
+   Loads after assets/admin/css/admin.css on the wp-admin Chat screen
+   only. The front-end component styles, custom.css and the Aa panel
+   are still active; this file is only for admin-screen overrides.
+
+   The admin screen uses the same chat layout as the front-end page,
+   so keep site-wide chat styling in assets/css/custom.css. Use this
+   file for differences that should apply only inside wp-admin, for
+   example the space reserved for the admin menu.
+   ================================================================ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Admin menu width
+ * 2. Optional admin-only examples
+ */
+
+body.wp2b-chat-admin {
+	/* Width of the WordPress admin menu. The fixed composer starts here. */
+	--wp2bchat-admin-menu-width: 160px;
+}
+
+/* Example: align the chat header with the admin screen edges.
+body.wp2b-chat-admin .wp2bchat-header {
+	padding-left: 1.5rem;
+}
+*/
+
+/* Example: use a different accent on the admin screen only.
+body.wp2b-chat-admin {
+	--wp2bchat-accent: #2271b1 !important;
+}
+*/

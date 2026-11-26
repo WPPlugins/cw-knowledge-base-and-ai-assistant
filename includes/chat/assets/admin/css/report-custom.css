@@ -1,0 +1,56 @@
+/* ================================================================
+   KNOWLEDGE BASE REPORT — CUSTOM STYLES  (this is the file you edit)
+   ================================================================
+
+   Loads after assets/admin/css/report.css on the Report screen only.
+   Text never drops below 18px.
+
+   HOW TO EDIT
+   1. Text size .......... --wp2bchat-report-text-min below (18px)
+   2. Colours / spacing .. add a scoped rule in section 4
+   ================================================================ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Text size
+ * 2. 18px text floor
+ * 3. Shipped overrides
+ * 4. Site-specific overrides
+ */
+
+/* ----------------------------------------------------------------
+   1. TEXT SIZE
+   ---------------------------------------------------------------- */
+.wp2bchat-report-admin {
+	--wp2bchat-report-text-min: 18px;
+}
+
+/* ----------------------------------------------------------------
+   2. 18px TEXT FLOOR  (do not remove)
+
+   The active admin skin loads later and shrinks .description to 12px.
+   This scoped !important rule guarantees at least 18px for every text
+   element and leaves larger text alone.
+   ---------------------------------------------------------------- */
+.wp2bchat-report-admin :is(
+	p, span, a, li, dt, dd, label, legend, caption, figcaption,
+	blockquote, summary, details, td, th,
+	code, kbd, samp, pre, small, strong, em, b, i, u, s,
+	mark, abbr, time, cite, q,
+	button, input, select, textarea,
+	.description, .button
+):not(.dashicons):not(.dashicons-before) {
+	font-size: max(var(--wp2bchat-report-text-min), 1em) !important;
+}
+
+/* ----------------------------------------------------------------
+   3. SHIPPED OVERRIDES
+   ---------------------------------------------------------------- */
+.wp2bchat-report-admin .wp2bchat-report-stats strong {
+	font-size: max(var(--wp2bchat-report-text-min), 1.5rem);
+}
+
+/* ----------------------------------------------------------------
+   4. YOUR OWN RULES
+   Add site-specific tweaks below, scoped to .wp2bchat-report-admin.
+   ---------------------------------------------------------------- */

@@ -1,0 +1,335 @@
+/**
+ * RAG screen — component styles.
+ *
+ * Shipped layout, colours and the --wp2brag-* variables. Site tweaks and the
+ * 18px text floor live in custom.css, which loads after this file.
+ *
+ * Text sizes: edit the --wp2brag-font-size-* variables in .wp2brag-settings
+ * below. A selector map sits at the end of the file.
+ */
+
+/*
+ * TABLE OF CONTENTS
+ * 1. Font size map and variables
+ * 2. Page headings
+ * 3. Cards and status states
+ * 4. Actions and busy states
+ * 5. Compress, publish and upload panels
+ * 6. Files table
+ * 7. Responsive and notes
+ */
+
+.wp2brag-settings {
+	/* ============================================================
+	   == FONT SIZE MAP (change the --wp2brag-font-size-* vars below)
+	   == Each admin page element maps to one variable.
+	   == These are the base sizes. custom.css applies them with an 18px
+	   == floor (--wp2brag-text-min) and can override any single element.
+	   ============================================================
+	   --wp2brag-font-size-wrap-h1  -> Page title line ("RAG — Markdown Catalog")
+	   --wp2brag-font-size-intro      -> Intro / description paragraph under the title
+	   --wp2brag-font-size-card-title -> H2 headings inside cards ("Location", "Catalog")
+	   --wp2brag-font-size-body       -> Card body paragraphs, table cells, links, code
+	   --wp2brag-font-size-badge      -> Status badges ("Writable", "Not writable")
+	   --wp2brag-font-size-desc       -> Small helper text (upload card). The
+									   regenerate/re-index helper text can be
+									   tinted/oversized in custom.css.
+	   --wp2brag-font-size-table-head -> Table column headers ("File", "Type" …)
+	   --wp2brag-font-size-upload     -> Upload form field labels
+	   --wp2brag-font-size-button     -> Submit / action buttons
+	   ============================================================
+	   == ADJUST HERE: Font family & sizes
+	   ============================================================ */
+	--wp2brag-font-family: inherit;
+	--wp2brag-font-size-wrap-h1: 1.5rem;
+	--wp2brag-font-size-intro: 1rem;
+	--wp2brag-font-size-card-title: 1rem;
+	--wp2brag-font-size-body: 1rem;
+	--wp2brag-font-size-small: 1.25rem;
+	--wp2brag-font-size-badge: 0.75rem;
+	--wp2brag-font-size-desc: 1.25rem;
+	--wp2brag-font-size-table-head: 0.875rem;
+	--wp2brag-font-size-upload: 1rem;
+	--wp2brag-font-size-button: 1rem;
+	--wp2brag-font-weight-bold: 600;
+
+	/* ============================================================
+	   == ADJUST HERE: Sizes, spacing & shape
+	   ============================================================ */
+	--wp2brag-radius: 8px;
+	--wp2brag-gap-sm: 0.75rem;
+	--wp2brag-gap-md: 1rem;
+	--wp2brag-gap-lg: 2rem;
+	--wp2brag-card-min: 280px;
+	--wp2brag-pad-card: 1rem 1.25rem;
+	--wp2brag-pad-badge: 0.1rem 0.5rem;
+
+	/* ============================================================
+	   == ADJUST HERE: Colours
+	   ============================================================ */
+	--wp2brag-border: #dcdcde;
+	--wp2brag-bg: #ffffff;
+	--wp2brag-ok-bg: #edfaef;
+	--wp2brag-ok-text: #116329;
+	--wp2brag-bad-bg: #fcf0f1;
+	--wp2brag-bad-text: #8a2424;
+	--wp2brag-muted: #646970;
+}
+
+/* ================================================================
+   Global scope — page title and intro
+   ================================================================ */
+
+.wp2brag-settings>h1 {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-wrap-h1);
+}
+
+.wp2brag-settings>p {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-intro);
+}
+
+/* ================================================================
+   Layout & cards
+   ================================================================ */
+
+.wp2brag-settings .wp2brag-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--wp2brag-card-min), 1fr));
+	gap: var(--wp2brag-gap-md);
+	margin: var(--wp2brag-gap-md) 0 1.5rem;
+}
+
+.wp2brag-settings .wp2brag-card {
+	padding: var(--wp2brag-pad-card);
+	border: 1px solid var(--wp2brag-border);
+	border-radius: var(--wp2brag-radius);
+	background: var(--wp2brag-bg);
+}
+
+.wp2brag-settings .wp2brag-card h2 {
+	margin-top: 0;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-card-title);
+}
+
+.wp2brag-settings .wp2brag-card p {
+	margin: 0.5rem 0;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-body);
+}
+
+.wp2brag-settings .wp2brag-card code {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-body);
+	word-break: break-all;
+}
+
+/* ================================================================
+   Status badges
+   ================================================================ */
+
+.wp2brag-settings .wp2brag-state {
+	display: inline-block;
+	padding: var(--wp2brag-pad-badge);
+	border-radius: 999px;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-badge);
+	font-weight: var(--wp2brag-font-weight-bold);
+}
+
+.wp2brag-settings .wp2brag-state--ok {
+	background: var(--wp2brag-ok-bg);
+	color: var(--wp2brag-ok-text);
+}
+
+.wp2brag-settings .wp2brag-state--bad {
+	background: var(--wp2brag-bad-bg);
+	color: var(--wp2brag-bad-text);
+}
+
+/* ================================================================
+   Action bar & regenerate form
+   ================================================================ */
+
+.wp2brag-settings .wp2brag-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp2brag-gap-md) var(--wp2brag-gap-lg);
+	margin: var(--wp2brag-gap-md) 0 2rem;
+}
+
+.wp2brag-settings .wp2brag-regenerate {
+	display: flex;
+	flex: 1 1 320px;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp2brag-gap-sm);
+	margin: 0;
+	padding: var(--wp2brag-pad-card);
+	border: 1px solid var(--wp2brag-border);
+	border-radius: var(--wp2brag-radius);
+	background: var(--wp2brag-bg);
+}
+
+/*
+ * Helper text under the "Process Posts" and "Re-index folder"
+ * buttons, i.e. "Rebuilds index.md, category files and tag files…"
+ *
+ * Layout only. The visible size is set in custom.css, so this rule stays
+ * on the shared --wp2brag-font-size-desc value.
+ */
+.wp2brag-settings .wp2brag-regenerate .description {
+	flex-basis: 100%;
+	margin: 0;
+	/* element is a <p> now: drop the wp-admin paragraph margin */
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-desc);
+}
+
+/*
+ * Busy state while an action form is posting: the button keeps its size and
+ * an inline WordPress spinner appears next to it.
+ */
+.wp2brag-settings .wp2brag-is-busy {
+	cursor: progress;
+	opacity: 0.85;
+}
+
+.wp2brag-settings .wp2brag-spinner {
+	float: none;
+	margin: 0 0 0 6px;
+	vertical-align: middle;
+}
+
+/* ================================================================
+   Upload card
+   ================================================================ */
+
+.wp2brag-settings .wp2brag-upload-card,
+.wp2brag-settings .wp2brag-publish-card,
+.wp2brag-settings .wp2brag-compress-card {
+	margin: 0 0 2rem;
+	padding: var(--wp2brag-pad-card);
+	border: 1px solid var(--wp2brag-border);
+	border-radius: var(--wp2brag-radius);
+	background: var(--wp2brag-bg);
+}
+
+.wp2brag-settings .wp2brag-upload-card h2,
+.wp2brag-settings .wp2brag-publish-card h2,
+.wp2brag-settings .wp2brag-compress-card h2 {
+	margin-top: 0;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-card-title);
+}
+
+/*
+ * Rebuild knowledge sits above the status cards as the normal publish action.
+ */
+.wp2brag-settings .wp2brag-publish-card {
+	margin: 0 0 var(--wp2brag-gap-md);
+}
+
+.wp2brag-settings .wp2brag-publish-form {
+	margin: var(--wp2brag-gap-sm) 0 0;
+}
+
+/*
+ * Process Chat and Topics sits on its own full-width row, with the file count and
+ * the waiting transcript names above the button so the change after a run is
+ * obvious.
+ */
+.wp2brag-settings .wp2brag-compress-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp2brag-gap-sm);
+	margin: var(--wp2brag-gap-sm) 0 0;
+}
+
+.wp2brag-settings .wp2brag-transcript-count {
+	margin: 0 0 var(--wp2brag-gap-sm);
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-desc);
+}
+
+.wp2brag-settings .wp2brag-transcripts {
+	margin: 0 0 var(--wp2brag-gap-sm);
+	padding-left: 1.25rem;
+	max-height: 10rem;
+	overflow: auto;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-desc);
+}
+
+.wp2brag-settings .wp2brag-transcripts code {
+	font-size: inherit;
+}
+
+.wp2brag-settings .wp2brag-upload {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wp2brag-gap-sm);
+}
+
+.wp2brag-settings .wp2brag-upload input[type="file"] {
+	max-width: 100%;
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-upload);
+}
+
+.wp2brag-settings .wp2brag-upload .description {
+	flex-basis: 100%;
+	margin: 0;
+	/* both helpers here are <p> elements */
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-desc);
+}
+
+/* ================================================================
+   File list
+   ================================================================ */
+
+.wp2brag-settings .wp2brag-files {
+	margin-top: 0.5rem;
+}
+
+.wp2brag-settings .wp2brag-files thead th {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-table-head);
+}
+
+.wp2brag-settings .wp2brag-files tbody td {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-body);
+}
+
+.wp2brag-settings .wp2brag-files code {
+	font-family: var(--wp2brag-font-family);
+	font-size: var(--wp2brag-font-size-body);
+	white-space: nowrap;
+}
+
+/* ================================================================
+   SELECTOR MAP — quick lookup for the RAG screen
+   ================================================================
+
+   .wp2brag-settings                  variable block (sizes, colours)
+   .wp2brag-settings > h1             page title
+   .wp2brag-settings > p              intro paragraph
+   .wp2brag-cards                     card grid
+   .wp2brag-card                      card box
+   .wp2brag-card h2                   "Location" / "Catalog"
+   .wp2brag-card p / code             card body text
+   .wp2brag-state                     badge base
+   .wp2brag-state--ok / --bad         "Writable" / "Not writable"
+   .wp2brag-publish-card              rebuild knowledge card
+   .wp2brag-actions                   action button row
+   .wp2brag-regenerate                regenerate / reindex forms
+   .wp2brag-upload-card               upload box
+   .wp2brag-upload                    upload form
+   .wp2brag-files                     files table
+   ================================================================ */
